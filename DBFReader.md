@@ -21,10 +21,11 @@ let dst = // ... object mode Writable Stream to store parsed content
 src.pipe (reader).pipe (dst)
 
 ```
-
 # Options
 |Name|Meaning|
 |-|-|
 |`decoder`|A Buffer to String mapper for decoding `C` typed column values|
 |`deletedFieldName`|If set, deleted records will have such field with `true` value|
 |`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
+# Details
+Fist of all, let's mention the (Limitations)[Limitations] article.
