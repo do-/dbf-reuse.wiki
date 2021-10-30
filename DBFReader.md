@@ -32,15 +32,20 @@ Fist of all, let's point on the article on [Limitations](Limitations). If you fi
 ## Common data format
 For each table row like
 ```
-+------+--------------
-| CODE | NAME
-+------+--------------
-|    1 | Brand New
++------+----------+-----------------
+| CODE | DT_FROM  | NAME
++------+----------+-----------------
+|    1 | 19850101 | Brand New
 ...
 ```
 you get a plain javaScript Object
 ```
-{code: '1', name: 'Brand New', ...}
+{
+  code    : '1', 
+  dt_from : '1985-01-01', 
+  name    : 'Brand New',
+  ...
+}
 ```
 ## Field names
 
@@ -77,4 +82,6 @@ Left padding space charcters are trimmed out.
 
 ## `D`ates
 
+For .dbf `D` type, too, the javaStcript `String` type is used. For dates without time part, the javaScript `Date` class could cause some problems with timezone shifts.
 
+Date values are presented in the form of `YYYY-MM-DD` strings, compatible with XML and most SQL implementations.
