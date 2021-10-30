@@ -68,3 +68,9 @@ decoder: b => iconv.decode (b, 'some-antique-dos-encoding'),
 Without an explicitly set `decoder`, the `ascii` encoding is used.
 
 Right padding space charcters are trimmed out.
+
+## `N`umeric data
+
+Every number is read from .dbf in form of __`String`__ (to avoid floating point rounding errors and similar problems).
+
+Left padding space charcters are trimmed out.
