@@ -34,4 +34,4 @@ This pair works n the same manner with the byte triplet starting at offset 1 in 
 
 Numerous .dbf format specifications unianimously state that the 2nd byte of any .dbf means the year (AD) of its last update minus 1900. The first file found in the wild (and included here as a test sample) starts with `03 0F`, like dBASE III+ was in use in 1915. For sure, this is 2015, just some rogue dbase implementation shifted the time scale.
 
-To cope with yer numbers,  `DBFHeader` contains the `_epoch` field. Normally it's 1900, but if the 2nd byte is less than 83 (the year of first .dbf ever used), it's changed to 2000.
+To cope with year numbers,  `DBFHeader` contains the `_epoch` field. Normally it's 1900, but if the 2nd byte is less than 83 (the year of first .dbf ever used), it's changed to 2000.
