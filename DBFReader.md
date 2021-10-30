@@ -42,3 +42,11 @@ you get a plain javaScript Object
 ```
 {code: '1', name: 'Brand New', ...}
 ```
+## Field names
+
+Object property names correspond to .dbf field names, read in `ascii` strings, and, by default, transformed toLowerCase.
+
+To disable the latter, use the option
+```
+ lowerCaseFieldNames: false,
+```
