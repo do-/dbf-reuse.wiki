@@ -2,6 +2,15 @@
 
 This page describes the software not yet developed. Actually, this is the requirements description.
 
+# Description
+
+DBFWriter is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) which:
+* being created with access to a binary stream representing an existing (template) .dbf file
+* and fed with an object mode stream representing new data records
+* yields out the binary content of a new .dbf file, 
+  * with the same structure as the template provided, 
+  * filled up with new data.
+
 # Usage
 
 ```
