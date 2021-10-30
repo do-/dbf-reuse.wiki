@@ -64,3 +64,7 @@ Each byte sequence representing a `C` field value (in form of Buffer) is mapped 
 decoder: b => iconv.decode (b, 'some-antique-dos-encoding'),
 ```
 `dbf-reuse` doesn't rely on any specific recode library to avoid adding excessive dependencies.
+
+Without an explicitly set `decoder`, the `ascii` encoding is used.
+
+Right padding space charcters are trimmed.
