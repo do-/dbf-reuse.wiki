@@ -135,3 +135,14 @@ The resulting `NaN`s are treated as `null`s (see above). Numbers are converted t
 If the resulting byte sequence is too long, the value is treated as `null`.
 
 Otherwise, it's written left padded with spaces (0x20).
+
+## `D`ates
+
+For each .dbf field of type `D` the corresponding javaScript value is converted to `YYYYMMDD` String:
+* in `YYYY-MM-DD` Strings, `-`s are deleted;
+* for `Date` objects, `getFullYear()`, `1+getMonth()` and `getDate()` are concatenated;
+* for integer numbers (as milliseconds since the Epoch), `Date` objects are constructed, then converted as described above.
+
+All other values are treated as `null` and are ignored.
+
+The `YYYYMMDD` String is `ascii` translated to Buffer and then written to its exactly 8 bytes.
