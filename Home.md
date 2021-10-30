@@ -1,4 +1,4 @@
-This is the wiki documentation about `dbf-reuse`: a node.js library providing streaming API for working with .dbf files..
+This is the wiki documentation about `dbf-reuse`: a node.js library providing streaming API for working with .dbf files.
 
 First of all, we do apologize for some [Limitations](Limitations).
 
