@@ -31,3 +31,5 @@ This pair works n the same manner with the byte triplet starting at offset 1 in 
 `setDate` accepts both `YYYY-MM-DD` strings and `Date` objects.
 
 ## `_epoch`
+
+Numerous .dbf format specifications unianimously state that the 2nd byte of any .dbf contains the year of its last update minus 1900. 
