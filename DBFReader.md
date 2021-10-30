@@ -56,3 +56,11 @@ To disable the latter, use the option
 Sequences of only spaces (0x20) are mapped to javaScript `null`s.
 
 This is, too, the case for the `C` type, so zero length strings are never emitted by DBFReader, in an Oracle like manner.
+
+## `C`haracter data
+
+Each byte sequence representing a `C` field value (in form of Buffer) is mapped to String with the supplied `decoder` function. For example:
+```
+decoder: b => iconv.decode (b, 'some-antique-dos-encoding'),
+```
+`dbf-reuse` doesn't rely on any specific recode library to avoid adding excessive dependencies.
