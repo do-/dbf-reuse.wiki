@@ -139,7 +139,7 @@ Otherwise, it's written left padded with spaces (0x20).
 ## `D`ates
 
 For each .dbf field of type `D` the corresponding javaScript value is converted to `YYYYMMDD` String:
-* in `YYYY-MM-DD` Strings, `-`s are deleted;
+* from `YYYY-MM-DD...` Strings, first 10 characters are taken, `-`s are deleted;
 * for `Date` objects, `getFullYear()`, `1+getMonth()` and `getDate()` are concatenated;
 * for integer numbers (as milliseconds since the Epoch), `Date` objects are constructed, then converted as described above.
 
