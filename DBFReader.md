@@ -29,3 +29,16 @@ src.pipe (reader).pipe (dst)
 |`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
 # Details
 Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
+## Common data format
+For each table row like
+```
++------+--------------
+| CODE | NAME
++------+--------------
+|    1 | Brand New
+...
+```
+you get a plain javaScript Object
+```
+{code: '1', name: 'Brand New', ...}
+```
