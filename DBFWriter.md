@@ -95,3 +95,19 @@ To disable the latter, use the option
 ## `null` values
 
 JavaScript `null`s and `undefined` (including non existing fields) are written as sequences of space characters (0x20).
+
+## `C`haracter data
+
+Non-null javaScript values corresponding to `C` typed fields are first converted `toString ()` and `trim ()`med.
+
+The obtained `String` value is mapped to `Buffer` with the supplied `encoder` function. For example:
+```
+  encoder: s => iconv.encode (s, 'some-antique-dos-encoding'),
+```
+`dbf-reuse` doesn't rely on any specific recode library to avoid adding excessive dependencies.
+
+Without an explicitly set encoder, the `ascii` encoding is used.
+
+If the Buffer obtained is too long, it's silently truncated.
+
+Shorter values are right padded with spaces (0x20).
