@@ -69,7 +69,7 @@ Without an explicitly set `decoder`, the `ascii` encoding is used.
 
 Right padding space charcters are trimmed out.
 
-## `N`umeric data
+## `N`umbers
 
 Every number is read from .dbf in form of javaStcript __`String`__, never `Number`. This is to avoid floating point rounding errors and similar problems.
 
