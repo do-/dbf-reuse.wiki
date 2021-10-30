@@ -6,7 +6,7 @@ Here, are listed basic functional limitations of the `dbf-reuse` library not con
 
 # Tested types are `C`, `N` & `D`
 
-Some other may work or may not. File an issue with sample file if you need, say, `L` or another.
+Some other may work or may not. Feel free to file an issue with sample data if you need, say, `L` or another type. With fixed length, it should be easy.
 
 # No file editing
 
