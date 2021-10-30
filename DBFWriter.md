@@ -143,6 +143,6 @@ For each .dbf field of type `D` the corresponding javaScript value is converted 
 * for `Date` objects, `getFullYear()`, `1+getMonth()` and `getDate()` are concatenated;
 * for integer numbers (as milliseconds since the Epoch), `Date` objects are constructed, then converted as described above.
 
-If the Buffer obtained is too long, the stream is destroyed with an error "Invalid for column '...'".
+If the Buffer obtained is too long, the stream is destroyed with an error "Invalid data for column '...'".
 
 The `YYYYMMDD` String is `ascii` translated to Buffer and then written to its exactly 8 bytes.
