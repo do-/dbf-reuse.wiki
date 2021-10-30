@@ -71,6 +71,10 @@ Right padding space charcters are trimmed out.
 
 ## `N`umeric data
 
-Every number is read from .dbf in form of __`String`__ (to avoid floating point rounding errors and similar problems).
+Every number is read from .dbf in form of javaStcript __`String`__, never `Number`. This is to avoid floating point rounding errors and similar problems.
 
 Left padding space charcters are trimmed out.
+
+## `D`ates
+
+
