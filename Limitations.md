@@ -25,3 +25,7 @@ Just for the record: `dbf-reuse` have nothing to do with any kind of dBASE index
 In the .dbf file header, at the offset 4, there is a 4 byte integer field representing the total number or records in the file. This is why, when writing the file un stream mode, you must supply this number before any other data.
 
 In ETL scenarios, that means something like exctractind the data first in some buffer table, run a `SELECT COUNT(*)` query and then `SELECT` records from the same buffer.
+
+## No deleted records
+
+Currently, the author have no task to stream writing new .dbf files with some records marked as deleted. This feature may be added later.
