@@ -33,12 +33,12 @@ src.pipe (writer).pipe (dst)
 
 ```
 # Options
-|Name|Meaning|
-|-|-|
-|`count`|Number of records in the newly created file|
-|`date`|Date to write in the .dbf header|
-|`encoder`|A String to Buffer mapper for encoding `C` typed column values|
-|`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
+|Name|Type|Meaning|
+|-|-|-|
+|`count`|non negative integer|Number of records in the newly created file|
+|`date`|`Date` or `YYYY-MM-DD` String|Date to write in the .dbf header|
+|`encoder`|String => Buffer|A mapper for encoding `C` typed column values|
+|`lowerCaseFieldNames`|`false` or not set|If set to `false`, the case of field names will be left intact|
 
 # Details
 Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
