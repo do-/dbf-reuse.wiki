@@ -1,1 +1,1 @@
-Welcome to the dbf-reuse wiki!
+To read data from existing .dbf file, use [DBFReader](DBFReader).
