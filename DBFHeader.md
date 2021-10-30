@@ -21,3 +21,13 @@ It's made like this:
 # `getCount` / `setCount`
 
 These two accesor methods operate with the 4 byte integer at offset 4 in the `src` Buffer field. After `setCount`, the `src` is ready to be dumped in a new file, with the newly set number of records.
+
+# `getDate` / `setDate`
+
+This pair works n the same manner with the byte triplet starting at offset 1 in `src`.
+
+`getDate` returns the date read as `YYYY-MM-DD` string.
+
+`setDate` accepts both `YYYY-MM-DD` strings and `Date` objects.
+
+## `_epoch`
