@@ -58,3 +58,39 @@ Unless the `count` option is set, that header field value is copied from templat
 In the same manner, the last modification date is too written in the header. It's much more easy to calculate, but way less important though. 
 
 In any case, it's always better to keep it actual by setting `date`.
+
+## Common data format
+With template header like
+```
++------+----------+-----------------
+| CODE | DT_FROM  | NAME
++------+----------+-----------------
+```
+for each incoming javaScript Object
+```
+{
+  code    : '1', 
+  dt_from : '1985-01-01', 
+  name    : 'Brand New',
+  ...
+}
+```
+a line
+```
++------+----------+-----------------
+|    1 | 19850101 | Brand New
++------+----------+-----------------
+is written out.
+
+## Field names
+
+Object property names correspond to .dbf field names, read in `ascii` strings, and, by default, transformed toLowerCase.
+
+To disable the latter, use the option
+```
+ lowerCaseFieldNames: false,
+```
+
+## `null` values
+
+JavaScript `null`s and `undefined` (including non existing fields) are written as sequences of space characters (0x20).
