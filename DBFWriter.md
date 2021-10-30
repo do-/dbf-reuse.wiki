@@ -108,7 +108,7 @@ The obtained `String` value is mapped to `Buffer` with the supplied `encoder` fu
 
 Without an explicitly set encoder, the `ascii` encoding is used.
 
-If the Buffer obtained is too long, it's silently truncated from the left.
+If the Buffer obtained is too long, the stream is destroyed with an error "Data too long for column '...'".
 
 Shorter values are right padded with spaces (0x20).
 
@@ -122,7 +122,7 @@ For each .dbf field of type `N` with 0 decimal digits the corresponding javaScri
 
 The resulting `NaN`s are treated as `null`s (see above). Numbers are converted to String, then to Buffer in `ascii` encoding.
 
-If the resulting byte sequence is too long, the value is treated as `null`.
+If the Buffer obtained is too long, the stream is destroyed with an error "Data too long for column '...'".
 
 Otherwise, it's written left padded with spaces (0x20).
 
@@ -132,7 +132,7 @@ For each .dbf field of type `N` with at least one decimal digit the correspondin
 
 The resulting `NaN`s are treated as `null`s (see above). Numbers are converted to String with `toPrecision()`, then to Buffer in `ascii` encoding.
 
-If the resulting byte sequence is too long, the value is treated as `null`.
+If the Buffer obtained is too long, the stream is destroyed with an error "Data too long for column '...'".
 
 Otherwise, it's written left padded with spaces (0x20).
 
@@ -143,6 +143,6 @@ For each .dbf field of type `D` the corresponding javaScript value is converted 
 * for `Date` objects, `getFullYear()`, `1+getMonth()` and `getDate()` are concatenated;
 * for integer numbers (as milliseconds since the Epoch), `Date` objects are constructed, then converted as described above.
 
-All other values are treated as `null` and are ignored.
+If the Buffer obtained is too long, the stream is destroyed with an error "Invalid for column '...'".
 
 The `YYYYMMDD` String is `ascii` translated to Buffer and then written to its exactly 8 bytes.
