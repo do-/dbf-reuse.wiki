@@ -12,7 +12,7 @@ DBFWriter is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html
   * filled up with new data.
 
 # Usage
-Making an empty template (zero records .dbf) from existing file:
+Making an empty template (zero records .dbf) from an existing file:
 ```
 const fs = require ('fs')
 const {DBFWriter} = require ('dbf-reuse')
@@ -22,25 +22,27 @@ let os = fs.createWriteStream ('empty_template.dbf')
 
 await DBFWriter.copyHeader (is, os)
 ```
-
-
+Filling it up with data:
 ```
+const fs = require ('fs')
 const iconv = require ('iconv-lite') // just copy/pasted it
 const {DBFWriter} = require ('dbf-reuse')
 
-let xmp = // ... sample .dbf file body as binary Readable Stream
+let template = fs.createReadStream ('empty_template.dbf')
 
-let writer = await DBFWriter.from (xmp, {
-//  count               : ...,         // if not set, remains copied from the template
-//  date                : new Date (), // if not set, remains copied from the template
+let source = getRecordsAsReadableObjectStream ()
+let count  = getRecordCountAsInt ()
+
+let writer = await DBFWriter.from (tmpl, {
+    count,                             // if not set, remains as copied from the template
+//  date                : new Date (), // if not set, remains as copied from the template
 //  encoder             : s => iconv.encode (s, 'some-antique-dos-encoding'),
 //  lowerCaseFieldNames : false        // 0ld $c00l
 })
 
-let src = // ... object mode Readable Stream with data records to be written out
-let dst = // ...  Writable Stream to save the .dbf file body
+let destination = getWritableStreamToStoreIt () 
 
-src.pipe (writer).pipe (dst)
+source.pipe (writer).pipe (destination)
 
 ```
 # Options
