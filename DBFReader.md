@@ -50,3 +50,9 @@ To disable the latter, use the option
 ```
  lowerCaseFieldNames: false,
 ```
+
+## `null` values
+
+Sequences of only spaces (0x20) are mapped to javaScript `null`s.
+
+This is, too, the case for the `C` type, so zero length strings are never emitted by DBFReader, in an Oracle like manner.
