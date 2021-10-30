@@ -1,5 +1,10 @@
-# Basic usage
+# Description
 
+DBFReader is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) which:
+* being fed with a binary stream representing a .dbf file body
+* yields out its parsed content as a stream of plain javaScript objects.
+
+# Usage
 ```
 const iconv = require ('iconv-lite') // or whatever iconv you use
 const {DBFReader} = require ('dbf-reuse')
@@ -16,8 +21,10 @@ let dst = // ... object mode Writable Stream to store parsed content
 src.pipe (reader).pipe (dst)
 
 ```
-# Description
 
-DBFReader is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) which:
-* being fed with a binary stream representing a .dbf file body
-* yields out its parsed content as a stream of plain javaScript objects.
+# Options
+|Name|Meaning|
+|-|-|
+|`decoder`|A Buffer to String mapper for decoding `C` typed column values|
+|`deletedFieldName`|If set, deleted records will have such field with `true` value|
+|`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
