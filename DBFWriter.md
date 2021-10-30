@@ -51,4 +51,10 @@ First of all, DBFWriter needs to read a template .dbf: to start a new file by co
 
 As it's mentioned in [Limitations](Limitations), the .dbf header contains the record counter. So, to maintain data consistency, creating new .dbf file for export, one must provide the number of lines to be written out.
 
-This must be an non negative integer.
+Unless the `count` option is set, that header field value is copied from template.
+
+### Setting `date`
+
+In the same manner, the last modification date is too written in the header. It's much more easy to calculate, but way less important though. 
+
+In any case, it's always better to keep it actual by setting `date`.
