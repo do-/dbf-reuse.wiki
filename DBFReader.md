@@ -16,3 +16,8 @@ let dst = // ... object mode Writable Stream to store parsed content
 src.pipe (reader).pipe (dst)
 
 ```
+# Description
+
+DBFReader is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) which:
+* being fed with a binary stream representing a .dbf file body
+* yields out its parsed content as a stream of plain javaScript objects.
