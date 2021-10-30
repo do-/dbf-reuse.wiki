@@ -82,9 +82,10 @@ With template header like
 for each incoming javaScript Object
 ```
 {
-  code    : '1', 
-  dt_from : '1985-01-01', 
-  name    : 'Brand New',
+  code         : 1, 
+  __randomJunk :  NaN,
+  dt_from      : '1985-01-01', 
+  name         : 'Brand New',
   ...
 }
 ```
@@ -104,6 +105,8 @@ To disable the latter, use the option
 ```
  lowerCaseFieldNames: false,
 ```
+
+Properties with names not corresponding to any field are silently ignored.
 
 ## `null` and other special values
 
