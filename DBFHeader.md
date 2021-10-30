@@ -14,5 +14,10 @@ It's made like this:
 * `DBFHeader` (the `cut_header` method):
   * determines the header area size (2 byte int at offset 8);
   * stores it as `src` field;
-  * reads metadata;
+  * reads metadata:
+    * including `fields`: the [DBFField](DBFField) collection;
   * returns the original Buffer's slice starting after the header area.
+
+# `getCount` / `setCount`
+
+These two accesor methods operate with the 4 byte integer at offset 4 in the `src` Buffer field. After `setCount`, the `src` is ready to be dumped in a new file, with the newly set number of records.
