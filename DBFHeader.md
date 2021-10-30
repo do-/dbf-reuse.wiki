@@ -24,7 +24,7 @@ These two accesor methods operate with the 4 byte integer at offset 4 in the `sr
 
 # `getDate` / `setDate`
 
-This pair works n the same manner with the byte triplet starting at offset 1 in `src`.
+This pair works in the same manner with the byte triplet starting at offset 1 in `src`.
 
 `getDate` returns the date read as `YYYY-MM-DD` string.
 
