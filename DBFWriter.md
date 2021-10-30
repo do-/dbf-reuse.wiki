@@ -21,4 +21,12 @@ let src = // ... object mode Readable Stream with data records to be written out
 let dst = // ...  Writable Stream to save the .dbf file body
 
 src.pipe (writer).pipe (dst)
+
 ```
+# Options
+|Name|Meaning|
+|-|-|
+|`count`|Number of records in the newly created file|
+|`date`|Date to write in the .dbf header|
+|`encoder`|A String to Buffer mapper for encoding `C` typed column values|
+|`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
