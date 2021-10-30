@@ -28,4 +28,4 @@ src.pipe (reader).pipe (dst)
 |`deletedFieldName`|If set, deleted records will have such field with `true` value|
 |`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
 # Details
-Fist of all, let's mention the (Limitations)[Limitations] article.
+Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
