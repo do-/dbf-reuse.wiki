@@ -42,3 +42,13 @@ src.pipe (writer).pipe (dst)
 
 # Details
 Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
+
+## Creating DBFWriter
+
+First of all, DBFWriter needs to read a template .dbf: to start a new file by copying its header. This is an asynchronous operation, but constructors cannot be `async` in node.js, so instances of this class are obtained with the global `DBFWriter.from` method, not `new` operator.
+
+### Setting `count`
+
+As it's mentioned in [Limitations](Limitations), the .dbf header contains the record counter. So, to maintain data consistency, creating new .dbf file for export, one must provide the number of lines to be written out.
+
+This must be an non negative integer.
