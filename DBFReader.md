@@ -85,3 +85,19 @@ Left padding space charcters are trimmed out.
 For .dbf `D` type, too, the javaStcript `String` type is used. For dates without time part, the javaScript `Date` class could cause some problems with timezone shifts.
 
 Date values are presented in the form of `YYYY-MM-DD` strings, compatible with XML and most SQL implementations.
+
+## Deleted records
+
+By default, records marked as deleted are skipped. To obtain them in the output, one can create DBFReader with the option `deletedFieldName`:
+
+```
+  deletedFieldName: '_deleted', // or any other name
+```
+
+In this case, deleted records will appear with the corresponding mark:
+
+```
+  {_deleted: true, ...
+```
+
+The value here is javaScript Boolean `true`. For normal, actual records, the mark isn't added, so explicit `false` values never happen here.
