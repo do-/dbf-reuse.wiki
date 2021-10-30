@@ -92,9 +92,9 @@ To disable the latter, use the option
  lowerCaseFieldNames: false,
 ```
 
-## `null` values
+## `null` and other special values
 
-JavaScript `null`s and `undefined` (including non existing fields) are written as sequences of space characters (0x20).
+JavaScript `null`s, `NaN`, `Infinity`, `-Infinity` and `undefined` (including non existing fields) are written as sequences of space characters (0x20).
 
 ## `C`haracter data
 
@@ -108,6 +108,30 @@ The obtained `String` value is mapped to `Buffer` with the supplied `encoder` fu
 
 Without an explicitly set encoder, the `ascii` encoding is used.
 
-If the Buffer obtained is too long, it's silently truncated.
+If the Buffer obtained is too long, it's silently truncated from the left.
 
 Shorter values are right padded with spaces (0x20).
+
+## `N`umbers
+
+### Integer
+
+For each .dbf field of type `N` with 0 decimal digits the corresponding javaScript value is converted to integer Number:
+* Boolean `true` and `false` are mapped to `1` and `0` respectively;
+* all other are subject to `parseInt`.
+
+The resulting `NaN`s are treated as `null`s (see above). Numbers are converted to String, then to Buffer in `ascii` encoding.
+
+If the resulting byte sequence is too long, the value is treated as `null`.
+
+Otherwise, it's written left padded with spaces (0x20).
+
+### Fractional
+
+For each .dbf field of type `N` with at least one decimal digit the corresponding javaScript value is subject to `parseFloat`.
+
+The resulting `NaN`s are treated as `null`s (see above). Numbers are converted to String with `toPrecision()`, then to Buffer in `ascii` encoding.
+
+If the resulting byte sequence is too long, the value is treated as `null`.
+
+Otherwise, it's written left padded with spaces (0x20).
