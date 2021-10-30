@@ -39,3 +39,6 @@ src.pipe (writer).pipe (dst)
 |`date`|Date to write in the .dbf header|
 |`encoder`|A String to Buffer mapper for encoding `C` typed column values|
 |`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
+
+# Details
+Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
