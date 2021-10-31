@@ -24,8 +24,10 @@ To construct a standalone `DBFHeader` instance, a temporary `DBFReader` is creat
 # Properties
 |Name|Type|Description|Note|
 |-|-|-|-|
+|`_ver`|Number|.dbf format version number|8bit int at offset 0|
 |`len`|Number|.dbf header size, in bytes|16bit int at offset 8|
 |`src`|Buffer|.dbf header raw source|`src.length == len`|
+|`_step`|Number|.dbf record size, in bytes|16bit int at offset 10|
 
 # Methods
 
