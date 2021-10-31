@@ -4,19 +4,22 @@ Instances of this class are accessible in both [DBFReader](DBFReader) and [DBFWr
 
 # Creation
 
-As `dbf-reuse` never constructs metadata from scratch, it always needs an existing .dbf file to get the header from. So, `DBFHeader` is always produced as a side effect of parsing .dbf by [DBFReader](DBFReader). 
+As `dbf-reuse` never constructs metadata from scratch, it always needs an existing .dbf file to get the header from. So, `DBFHeader` is always produced as a side effect of parsing .dbf by [DBFReader](DBFReader).
 
 It's made like this: 
 * having received the first chunk of data, `DBFReader`:
   * constructs an empty `DBFHeader`;
   * let him cut the necessary portion of the Buffer;
   * goes on with the rest of data;
+    * unless the `no_data` option is set.
 * `DBFHeader` (the `cut_header` method):
   * determines the header area size (2 byte int at offset 8);
   * stores it as `src` field;
   * reads metadata:
     * including `fields`: the [DBFField](DBFField) collection;
   * returns the original Buffer's slice starting after the header area.
+
+To construct a standalone `DBFHeader` instance, a temporary `DBFReader` is created with the `no_data` option. This is what `DBFHeader.from` method does.
 
 # `getCount` / `setCount`
 
