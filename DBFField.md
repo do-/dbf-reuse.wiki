@@ -16,4 +16,5 @@ Instances of this class are stored in the `fields` array in [DBFHeader](DBFHeade
 |`_decoder`|Buffer => String|A mapper for decoding `C` typed column values|
 |`_encoder`|String => Buffer|A mapper for encoding `C` typed column values|
 
-
+# Methods
+## Reading data: `get_value`
