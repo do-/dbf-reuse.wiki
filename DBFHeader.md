@@ -1,3 +1,5 @@
+This page is part of developer, not user documentaion. To operate on .dbf files use [DBFReader](DBFReader) or [DBFWriter](DBFWriter).
+
 `DBFHeader` is the object representing the meta information stored at the beginning of a .dbf file.
 
 Instances of this class are accessible in both [DBFReader](DBFReader) and [DBFWriter](DBFWriter) as the `header` field.
