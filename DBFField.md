@@ -31,3 +31,11 @@ Basically, in any case this is the `buffer` segment between `pos + _pos.from` an
 For some details, see below.
 
 ### `null` values detection
+
+.dbf is a fixed witdh text format where null values are represented by sequences of only space characters (0x20). For the types supported in `dbf-reuse`:
+
+|Name|Property|Condition|
+|-|-|-|
+|C|Left aligned, right padded|null, if first char is blank|
+|N|Right aligned, left padded|null, if last char is blank|
+|D|Exactly 8 bytes|null, if any char is blank|
