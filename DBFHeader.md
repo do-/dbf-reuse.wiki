@@ -21,11 +21,19 @@ It's made like this:
 
 To construct a standalone `DBFHeader` instance, a temporary `DBFReader` is created with the `no_data` option. This is what `DBFHeader.from` method does.
 
-# `getCount` / `setCount`
+# Properties
+|Name|Type|Description|Note|
+|-|-|-|-|
+|`len`|Number|.dbf header size, in bytes|16bit int at offset 8|
+|`src`|Buffer|.dbf header raw source|`src.length == len`|
+
+# Methods
+
+## `getCount` / `setCount`
 
 These two accesor methods operate with the 4 byte integer at offset 4 in the `src` Buffer field. After `setCount`, the `src` is ready to be dumped in a new file, with the newly set number of records.
 
-# `getDate` / `setDate`
+## `getDate` / `setDate`
 
 This pair works in the same manner with the byte triplet starting at offset 1 in `src`.
 
@@ -33,7 +41,7 @@ This pair works in the same manner with the byte triplet starting at offset 1 in
 
 `setDate` accepts both `YYYY-MM-DD` strings and `Date` objects.
 
-## `_epoch`
+## About `_epoch`
 
 Numerous .dbf format specifications unianimously state that the 2nd byte of any .dbf means the year (AD) of its last update minus 1900. The first file found in the wild (and included here as a test sample) starts with `03 0F`, like dBASE III+ was in use in 1915. For sure, this is 2015, just some rogue dbase implementation shifted the time scale.
 
