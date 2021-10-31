@@ -96,7 +96,7 @@ Left padding space charcters are trimmed out.
 
 For .dbf `D` type, too, the javaStcript `String` type is used. For dates without time part, the javaScript `Date` class could cause some problems with timezone shifts.
 
-Date values are presented in the form of `YYYY-MM-DD` strings, compatible with XML and most SQL implementations.
+Date values are presented as `YYYY-MM-DD` strings, compatible with XML and most SQL implementations.
 
 ## Deleted records
 
