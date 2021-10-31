@@ -24,4 +24,8 @@ Parameters:
 |`buffer`|Buffer|Portion of file in progress of parsing|
 |`pos`|Number|Start of the current record in `buffer`|
 
-Return value: `null` or `string`.
+Return value: `null` or `string` corresponding to the current field of the record starting with `pos` in `buffer`.
+
+Basically, in any case this is the `buffer` segment between `pos + _pos.from` and (not including) `pos + _pos.to`.
+
+For some details, see below.
