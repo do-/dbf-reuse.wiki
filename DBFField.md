@@ -8,3 +8,5 @@ Instances of this class are stored in the `fields` array in [DBFHeader](DBFHeade
 |`_src`|Buffer|Source|Slice of raw .dbf header|
 |`name`|String|Field name|From the beginning of `_src` to first zero byte, decoded as `ascii`|
 |`type`|String|Field type: `C`, `N` or `D`|1 byte at offset 11|
+|`size`|Number|Field size, in bytes|1 byte int at offset 16|
+|`_pos.from`|Number|Position of the field in the record|For 1st field, `_pos.from == 1`, because of the 1 byte deletion marker|
