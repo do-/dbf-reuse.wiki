@@ -32,6 +32,7 @@ To construct a standalone `DBFHeader` instance, a temporary `DBFReader` is creat
 |`_step`|Number|.dbf record size, in bytes|16bit int at offset 10|
 |`fields`|Array of [DBFField](DBFField)|Field descriptors||
 |`_epoch`|Number|1900 or 2000|see below|
+|`_lang`|Number|language driver ID (oddly enumerated code page)|8bit int at offset 0|
 
 # Methods
 
