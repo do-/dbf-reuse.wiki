@@ -10,6 +10,7 @@ const iconv = require ('iconv-lite') // or whatever iconv you use
 const {DBFReader} = require ('dbf-reuse')
 
 let reader = new DBFReader ({
+//  nulls               : true          // if you want explicit null values
 //  decoder             : b => iconv.decode (b, 'some-antique-dos-encoding'),
 //  deletedFieldName    : '_deleted',   // if you need deleted records
 //  lowerCaseFieldNames : false         // 0ld $c00l
@@ -24,6 +25,7 @@ src.pipe (reader).pipe (dst)
 # Options
 |Name|Meaning|
 |-|-|
+|`nulls`|`true` if it is necessary to add explicit `null` values for empty fields instead of skipping it|
 |`decoder`|A Buffer to String mapper for decoding `C` typed column values|
 |`deletedFieldName`|If set, deleted records will have such field with `true` value|
 |`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
