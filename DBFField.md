@@ -38,6 +38,6 @@ For some details, see below.
 |-|-|-|
 |C|Left aligned, right padded|null, if the first char is blank|
 |N|Right aligned, left padded|null, if the last char is blank|
-|D|Exactly 8 bytes|null, if any char is blank|
+|D|Exactly 8 bytes, all filled or all blank|null, if any char is blank|
 
 In any case, the nullness is detected by comparing one byte at known position `pos + _pos.from + _null_if_blank` with the constant `0x20`, without allocating any extra objects.
