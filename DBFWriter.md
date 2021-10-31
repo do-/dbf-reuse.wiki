@@ -21,7 +21,6 @@ await DBFWriter.copyHeader (is, os)
 Filling it up with data:
 ```js
 const fs = require ('fs')
-const iconv = require ('iconv-lite') // just copy/pasted it
 const {DBFWriter} = require ('dbf-reuse')
 
 let template = fs.createReadStream ('empty_template.dbf')
@@ -30,9 +29,10 @@ let source = getRecordsAsReadableObjectStream ()
 let count  = getRecordCountAsInt ()
 
 let writer = await DBFWriter.from (tmpl, {
+//  encoding            : 'some-antique-dos-encoding',
     count,                             // if not set, remains as copied from the template
 //  date                : new Date (), // if not set, remains as copied from the template
-//  encoder             : s => iconv.encode (s, 'some-antique-dos-encoding'),
+//  encoder             : b => b,      // if you supply properly encoded Buffers, not strings, for `C`
 //  lowerCaseFieldNames : false        // 0ld $c00l
 })
 
