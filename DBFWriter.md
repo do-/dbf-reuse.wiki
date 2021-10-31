@@ -9,7 +9,7 @@ DBFWriter is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html
 
 # Usage
 Making an empty template (zero records .dbf) from an existing file:
-```
+```js
 const fs = require ('fs')
 const {DBFWriter} = require ('dbf-reuse')
 
@@ -19,7 +19,7 @@ let os = fs.createWriteStream ('empty_template.dbf')
 await DBFWriter.copyHeader (is, os)
 ```
 Filling it up with data:
-```
+```js
 const fs = require ('fs')
 const iconv = require ('iconv-lite') // just copy/pasted it
 const {DBFWriter} = require ('dbf-reuse')
