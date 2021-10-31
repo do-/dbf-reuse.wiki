@@ -71,7 +71,7 @@ In the same manner, the last modification date is too written in the header. It'
 
 In any case, it's always better to keep it actual by setting `date`.
 
-## Common data format
+## Synopsis
 With template header like
 ```
 +------+----------+-----------------
@@ -109,21 +109,15 @@ Properties with names not corresponding to any field are silently ignored.
 
 ## `null` and other special values
 
-JavaScript `null`s, `NaN`, `Infinity`, `-Infinity` and `undefined` (including non existing fields) are written as sequences of space characters (0x20).
+JavaScript `null`s and `undefined` (including non existing fields) are written as sequences of space characters (0x20).
 
 ## `C`haracter data
 
 Non-null javaScript values corresponding to `C` typed fields are first converted `toString ()` and `trim ()`med.
 
-The obtained `String` value is mapped to `Buffer` with the supplied `encoder` function. For example:
-```
-  encoder: s => iconv.encode (s, 'some-antique-dos-encoding'),
-```
-`dbf-reuse` doesn't rely on any specific recode library to avoid adding excessive dependencies.
+The obtained `string` value is mapped to `Buffer`. If `encoding` is set, this is done by `iconv-lite`. Otherwise, custom `encoder` function may be used. If neither is provided, `Buffer.from (..., 'ascii')` is used.
 
-Without an explicitly set encoder, the `ascii` encoding is used.
-
-If the Buffer obtained is too long, the stream is destroyed with an error "Data too long for column '...'".
+If the Buffer obtained exceeds the field length, the stream is destroyed with an error "Data too long for column '...'".
 
 Shorter values are right padded with spaces (0x20).
 
