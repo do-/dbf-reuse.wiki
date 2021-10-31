@@ -31,7 +31,7 @@ src.pipe (reader).pipe (dst)
 |`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
 # Details
 Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
-## Synopsys
+## Synopsis
 For each table row like
 ```
 +------+---+----------+-----------------
