@@ -18,3 +18,7 @@ Instances of this class are stored in the `fields` array in [DBFHeader](DBFHeade
 
 # Methods
 ## Reading data: `get_value`
+|Name|Type|Description|
+|-|-|-|
+|`buffer`|Buffer|Portion of file in progress of parsing|
+|`pos`|Number|Start of the current record in `buffer`|
