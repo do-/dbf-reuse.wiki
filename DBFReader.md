@@ -64,6 +64,8 @@ Sequences of only spaces (0x20) are mapped to javaScript `null`s.
 
 This is, too, the case for the `C` type, so zero length strings are never emitted by DBFReader, in an Oracle like manner.
 
+Unless the `nulls` option is set on, `null`s aren't added to resulting objects at all.
+
 ## `C`haracter data
 
 Each byte sequence representing a `C` field value (in form of Buffer) is mapped to String with the supplied `decoder` function. For example:
