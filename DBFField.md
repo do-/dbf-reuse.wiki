@@ -13,5 +13,7 @@ Instances of this class are stored in the `fields` array in [DBFHeader](DBFHeade
 |`_pos.from`|Number|Position of the 1st byte **of** the field in the record|For 1st field, `_pos.from == 1`, because of the 1 byte deletion marker|
 |`_pos.to`|Number|Position of the 1st byte **after** that field|`_pos.to = _pos.from + size`|
 |`_null_if_blank`|Number|Position of the byte to detect `null` value|first one for the `C` type (left aligned); last one otherwise|
+|`_decoder`|Buffer => String|A mapper for decoding `C` typed column values|
+|`_encoder`|String => Buffer|A mapper for encoding `C` typed column values|
 
 
