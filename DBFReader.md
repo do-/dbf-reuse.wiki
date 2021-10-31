@@ -82,7 +82,7 @@ decoder: b => b,
 ```
 raw Buffers will appear in resulting objects instead of strings. That may have sense to avoid extra operations if the parsed content is to be written to some stream with the same encoding as the source .dbf.
 
-Without `encoding` nor `decoder` explicitly set, `Buffer.from (..., 'ascii')` is used.
+Without `encoding` nor `decoder` explicitly set, `Buffer.toString ('ascii')` is used.
 
 Right padding space charcters are trimmed out.
 
