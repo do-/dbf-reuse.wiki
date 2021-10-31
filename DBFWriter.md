@@ -1,7 +1,3 @@
-# Disclaimer
-
-This page describes the software not yet developed. Actually, this is the requirements description.
-
 # Description
 
 DBFWriter is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) which:
@@ -129,6 +125,8 @@ If the Buffer obtained is too long, the stream is destroyed with an error "Data 
 Shorter values are right padded with spaces (0x20).
 
 ## `N`umbers
+
+NB: Not yet implemented
 
 ### Integer
 
