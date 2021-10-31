@@ -22,13 +22,13 @@ src.pipe (reader).pipe (dst)
 
 ```
 # Options
-|Name|Meaning|
-|-|-|
-|`nulls`|`true` if it is necessary to add explicit `null` values for empty fields instead of skipping it|
-|`encoding`|`iconv-lite` compatible name of the character encoding|
-|`decoder`|A mapper function for decoding `C` typed column values|
-|`deletedFieldName`|If set, deleted records will have such field with `true` value|
-|`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
+|Name|Type|Description|Note
+|-|-|-|-|
+|`nulls`|`true` or nor set|if `true`, `null` values are added|by default, they are skipped
+|`encoding`|`string`|`iconv-lite` compatible name of the character encoding|use it only if the .dbf header is misleading
+|`decoder`|Buffer => string|A mapper function for decoding `C` typed column values||
+|`deletedFieldName`|`string`|If set, deleted records will have such field with `true` value|By default, not set; deleted records are skipped
+|`lowerCaseFieldNames`|`false` or not set|If `false`, the case of field names will be left intact|By default, names are converted toLowerCase
 
 The `encoding` and `decoder` options are mutually exclusive. Using custom `decoder` seems to be fairly exotic, but may have sense for performance reasons.
 
@@ -82,7 +82,7 @@ decoder: b => b,
 ```
 raw Buffers will appear in resulting objects instead of strings. That may have sense to avoid extra operations if the parsed content is to be written to some stream with the same encoding as the source .dbf.
 
-Without `encoding` nor `decoder` explicitly set, `Buffer.toString ('ascii')` is used.
+Without `encoding` nor `decoder` explicitly set, `iconv-lite` is used with the code page calculated from the "language driver id" (29th header byte). If it contains an unknown value, `Buffer.toString ('ascii')` is used.
 
 Right padding space charcters are trimmed out.
 
