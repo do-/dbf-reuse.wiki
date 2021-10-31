@@ -29,3 +29,5 @@ Return value: `null` or `string` corresponding to the current field of the recor
 Basically, in any case this is the `buffer` segment between `pos + _pos.from` and (not including) `pos + _pos.to`.
 
 For some details, see below.
+
+### `null` values detection
