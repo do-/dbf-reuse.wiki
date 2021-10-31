@@ -74,17 +74,19 @@ Unless the `nulls` option is set on, `null`s aren't added to resulting objects a
 
 Each byte sequence representing a `C` field value (in form of Buffer) is mapped with some `decoder` function.
 
-If `encoding` option is set, this is `iconv-lite`'s implementation.
+By default, it's the `iconv-lite` decoder for the code page calculated from the "language driver ID" (29th header byte) - so, normally, there is no need to set encoding manually.
 
-One may opt to use some custom `decoder` function. In that case, its output may not be a string at all. For example: with
+There may be, however, broken files with misleading IDs: for that case, the `encoding` option is available.
+
+Finally, one may opt to use some custom `decoder` function. Its output may not be a string at all. For example: with
 ```
 decoder: b => b,
 ```
 raw Buffers will appear in resulting objects instead of strings. That may have sense to avoid extra operations if the parsed content is to be written to some stream with the same encoding as the source .dbf.
 
-Without `encoding` nor `decoder` explicitly set, `iconv-lite` is used with the code page calculated from the "language driver id" (29th header byte). If it contains an unknown value, `Buffer.toString ('ascii')` is used.
+Without `encoding` nor `decoder` explicitly set and with unknown language ID, as a last resort, `Buffer.toString ('ascii')` is used.
 
-Right padding space charcters are trimmed out.
+Right padding space charcters are trimmed out of any output string.
 
 ## `N`umbers
 
