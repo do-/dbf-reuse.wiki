@@ -6,12 +6,11 @@ DBFReader is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html
 
 # Usage
 ```js
-const iconv = require ('iconv-lite') // or whatever iconv you use
 const {DBFReader} = require ('dbf-reuse')
 
 let reader = new DBFReader ({
-//  nulls               : true          // if you want explicit null values
-//  decoder             : b => iconv.decode (b, 'some-antique-dos-encoding'),
+//  encoding            : 'some-antique-dos-encoding'
+//  decoder             : b => b,       // why not reading C as raw Buffers?
 //  deletedFieldName    : '_deleted',   // if you need deleted records
 //  lowerCaseFieldNames : false         // 0ld $c00l
 })
@@ -26,9 +25,13 @@ src.pipe (reader).pipe (dst)
 |Name|Meaning|
 |-|-|
 |`nulls`|`true` if it is necessary to add explicit `null` values for empty fields instead of skipping it|
-|`decoder`|A Buffer to String mapper for decoding `C` typed column values|
+|`encoding`|`iconv-lite` compatible name of the character encoding|
+|`decoder`|A mapper function for decoding `C` typed column values|
 |`deletedFieldName`|If set, deleted records will have such field with `true` value|
 |`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
+
+The `encoding` and `decoder` options are mutually exclusive. Using custom `decoder` appears fairly exotic, but may have sense for performance reasons.
+
 # Details
 Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
 ## Synopsis
@@ -69,13 +72,17 @@ Unless the `nulls` option is set on, `null`s aren't added to resulting objects a
 
 ## `C`haracter data
 
-Each byte sequence representing a `C` field value (in form of Buffer) is mapped to String with the supplied `decoder` function. For example:
-```
-decoder: b => iconv.decode (b, 'some-antique-dos-encoding'),
-```
-`dbf-reuse` doesn't rely on any specific recode library to avoid adding excessive dependencies.
+Each byte sequence representing a `C` field value (in form of Buffer) is mapped with some `decoder` function.
 
-Without an explicitly set `decoder`, the `ascii` encoding is used.
+If `encoding` option is set, this is `iconv-lite`'s implementation.
+
+One may opt to use some custom `decoder` function. In that case, its output may not be a string at all. For example: with
+```
+decoder: b => b,
+```
+raw Buffers will appear in resulting objects instead of strings. That may have sense to avoid extra operations if the parsed content is to be written to some stream with the same encoding as the source .dbf.
+
+Without `encoding` nor `decoder` explicitly set, `Buffer.from (..., 'ascii')` is used.
 
 Right padding space charcters are trimmed out.
 
