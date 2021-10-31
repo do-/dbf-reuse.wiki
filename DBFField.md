@@ -1,6 +1,6 @@
-DBFField is the class representing the meta information about a single field of a .dbf file.
+This page is part of developer, not user documentaion. To operate on .dbf files use [DBFReader](DBFReader) or [DBFWriter](DBFWriter).
 
-Instances of this class are stored in the `fields` array in [DBFHeader](DBFHeader).
+DBFField is the class representing meta information about a single field of a .dbf file. Instances of this class are stored in the `fields` array in [DBFHeader](DBFHeader).
 
 # Properties
 |Name|Type|Description|Note|
