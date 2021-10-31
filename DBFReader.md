@@ -30,7 +30,7 @@ src.pipe (reader).pipe (dst)
 |`deletedFieldName`|If set, deleted records will have such field with `true` value|
 |`lowerCaseFieldNames`|If set to `false`, the case of field names will be left intact|
 
-The `encoding` and `decoder` options are mutually exclusive. Using custom `decoder` appears fairly exotic, but may have sense for performance reasons.
+The `encoding` and `decoder` options are mutually exclusive. Using custom `decoder` seems to be fairly exotic, but may have sense for performance reasons.
 
 # Details
 Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
