@@ -10,3 +10,4 @@ Instances of this class are stored in the `fields` array in [DBFHeader](DBFHeade
 |`type`|String|Field type: `C`, `N` or `D`|1 byte at offset 11|
 |`size`|Number|Field size, in bytes|1 byte int at offset 16|
 |`_pos.from`|Number|Position of the field in the record|For 1st field, `_pos.from == 1`, because of the 1 byte deletion marker|
+|`_pos.to`|Number|Position of the 1st byte after that field|`_pos.to = _pos.from + size`|
