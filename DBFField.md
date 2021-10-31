@@ -1,3 +1,10 @@
 DBFField is the class representing the meta information about a single field of a .dbf file.
 
 Instances of this class are stored in the `fields` array in [DBFHeader](DBFHeader).
+
+# Properties
+|Name|Type|Description|Note|
+|-|-|-|-|
+|`_src`|Buffer|Source|Slice of raw .dbf header|
+|`name`|String|Field name|From the beginning of `_src` to first zero byte, decoded as `ascii`|
+|`type`|String|Field type: `C`, `N` or `D`|1 byte at offset 11|
