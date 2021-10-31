@@ -5,7 +5,7 @@ DBFReader is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html
 * yields out its parsed content as a stream of plain javaScript objects.
 
 # Usage
-```
+```js
 const iconv = require ('iconv-lite') // or whatever iconv you use
 const {DBFReader} = require ('dbf-reuse')
 
