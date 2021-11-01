@@ -54,4 +54,4 @@ In .dbf, numbers are stored as text, so `C` and `N` fields are read in a similar
 
 The difference is, `N` fields are always decoded as `ascii`: so this more of a boxing, without real decoding.
 
-For `C` fields, normally, `iconv-lite` decoder is used, with the code page guessed from the 29th header byte.
+For `C` fields, normally, `iconv-lite` decoder is used, with the code page guessed from the 29th header byte. Or explicitly set with the `encoding` option.
