@@ -1,5 +1,7 @@
 # Description
 
+Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
+
 DBFWriter is a [Transform Stream](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) which:
 * being created with access to a binary stream representing an existing (template) .dbf file
 * and fed with an object mode stream representing new data records
@@ -51,7 +53,17 @@ source
   .pipe (destination)
 
 ```
-# Options
+# Methods
+## `DBFWriter.from (template, options)`
+Asynchronous static method creating new `DBFWriter` from a given sample.
+
+Parameters:
+|Name|Type|Meaning|
+|-|-|-|
+|`template`|Readable|Stream representing sample DBF file body|
+|`options`|Object|bag of options (see below)
+
+Options:
 |Name|Type|Meaning|
 |-|-|-|
 |`encoding`|string|`iconv-lite` compatible name of the character encoding|
@@ -62,9 +74,17 @@ source
 
 The `encoding` and `encoder` options are mutually exclusive. Using custom `encoder` seems to be fairly exotic, but may have sense for performance reasons.
 
-# Details
-Fist of all, let's point on the article on [Limitations](Limitations). If you find it acceptable, please read on.
+Return value: new instance of `DBFWriter`.
 
+## `getFileSize ()`
+
+Return value: planned total `Number` of bytes in .dbf file calculated based on:
+* .dbf header size;
+* `count` of records.
+
+Note: for a `DBFWriter` `w`, any operations on `w.header`, especially calling `w.header.setCount ()`, may alter the result of this method.
+
+# Details
 ## Creating DBFWriter
 
 First of all, DBFWriter needs to read a template .dbf: to start a new file by copying its header. This is an asynchronous operation, but constructors cannot be `async` in node.js, so instances of this class are obtained with the global `DBFWriter.from` method, not `new` operator.
