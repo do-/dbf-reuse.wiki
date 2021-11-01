@@ -63,4 +63,6 @@ Knowing:
 
 it's trivial to calculate the (yet unwritten) file's total size as `h + r * n + 1` (the trailing +1 if for the end of file `0xA` byte).
 
-This method, exposed as [DBFWriter](DBFWriter)'s `getFileSize`, can be used to set the `Content-Length` HTTP header, especially with `Content-Encoding: gzip`, when the whole file can be never materialized locally.
+This method is exposed for application code as [DBFWriter](DBFWriter)'s `getFileSize`, 
+
+It can be used to set the `Content-Length` HTTP header, especially with `Content-Encoding: gzip`, when the whole file can be never materialized locally.
