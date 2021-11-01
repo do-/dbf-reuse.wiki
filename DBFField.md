@@ -30,7 +30,7 @@ Basically, in any case this is the `buffer` segment between `pos + _pos.from` an
 
 For some details, see below.
 
-### `null` values detection
+### detecting `null` values
 
 .dbf is a fixed width text format where null values are represented by sequences of only space characters (0x20). For the types supported in `dbf-reuse`:
 
@@ -41,3 +41,7 @@ For some details, see below.
 |D|Exactly 8 bytes, all filled or all blank|null, if any char is blank|
 
 In any case, the nullness is detected by comparing one byte at known position `pos + _pos.from + _null_if_blank` with the constant `0x20`, without allocating any extra objects.
+
+### reading `D`ates
+
+Date values are stored in .dbf as `YYYYMMDD` and extracted by `dbf-reuse` as `YYYY-MM-DD`. `getValue` clones the template Buffer `ZERO_ISO_DATE` containing `0000-00-00`, copies there 3 fragments and returns it, converted to `ascii` String. So, for each `D` value, there is only one Buffer and one String allocation.
