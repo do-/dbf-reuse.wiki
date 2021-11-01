@@ -24,12 +24,12 @@ src.pipe (reader).pipe (dst)
 # Options
 |Name|Type|Description|Note
 |-|-|-|-|
-|`nulls`|`true` or nor set|if `true`, `null` values are added|by default, they are skipped
-|`encoding`|`string`|`iconv-lite` compatible name of the character encoding|use it only if the .dbf header is misleading
-|`decoder`|Buffer => string|A mapper function for decoding `C` typed column values||
-|`deletedFieldName`|`string`|If set, deleted records will have such field with `true` value|By default, not set; deleted records are skipped
-|`lowerCaseFieldNames`|`false` or not set|If `false`, the case of field names will be left intact|By default, names are converted toLowerCase
-|`no_data`|`true` or not set|If `true`, only the header is parsed, then the stream is destroyed|For internal use
+|`nulls`| `true` or nor set | if `true`, `null` values are added | by default, they are skipped
+|`encoding`| `string` | `iconv-lite` compatible name of the character encoding | use it only if the .dbf header is misleading
+|`decoder`| Buffer => string | A mapper function for decoding `C` typed column values||
+|`deletedFieldName`|`string`| If set, deleted records will have such field with `true` value | By default, not set; deleted records are skipped
+|`lowerCaseFieldNames`|`false` or not set | If `false`, the case of field names will be left intact | By default, names are converted toLowerCase
+|`no_data`|`true` or not set | If `true`, only the header is parsed, then the stream is destroyed | For internal use
 
 The `encoding` and `decoder` options are mutually exclusive. Using custom `decoder` seems to be fairly exotic, but may have sense for performance reasons.
 
@@ -87,13 +87,13 @@ raw Buffers will appear in resulting objects instead of strings. That may have s
 
 Without `encoding` nor `decoder` explicitly set and with unknown language ID, as a last resort, `Buffer.toString ('ascii')` is used.
 
-Right padding space charcters are trimmed out of any output string.
+Right padding space characters are trimmed out of any output string.
 
 ## `N`umbers
 
 Every number is read from .dbf in form of javaStcript __`String`__, never `Number`. This is to avoid floating point rounding errors and similar problems.
 
-Left padding space charcters are trimmed out.
+Left padding space characters are trimmed out.
 
 ## `D`ates
 
