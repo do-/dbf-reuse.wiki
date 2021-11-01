@@ -1,4 +1,4 @@
-This page is part of developer, not user documentaion. To operate on .dbf files use [DBFReader](DBFReader) or [DBFWriter](DBFWriter).
+This page is part of developer, not user documentation. To operate on .dbf files use [DBFReader](DBFReader) or [DBFWriter](DBFWriter).
 
 `DBFHeader` is the object representing the meta information stored at the beginning of a .dbf file.
 
@@ -38,7 +38,7 @@ To construct a standalone `DBFHeader` instance, a temporary `DBFReader` is creat
 
 ## `getCount` / `setCount`
 
-These two accesor methods operate with the 4 byte integer at offset 4 in the `src` Buffer field. After `setCount`, the `src` is ready to be dumped in a new file, with the newly set number of records.
+These two accessor methods operate with the 4 byte integer at offset 4 in the `src` Buffer field. After `setCount`, the `src` is ready to be dumped in a new file, with the newly set number of records.
 
 ## `getDate` / `setDate`
 
@@ -59,6 +59,8 @@ To cope with year numbers,  `DBFHeader` contains the `_epoch` field. Normally it
 Knowing:
 * the header size `h`,
 * the record size `r`,
-* the number of records `n` --
+* the number of records `n` (see `getCount`) --
 
 it's trivial to calculate the (yet unwritten) file's total size as `h + r * n + 1` (the trailing +1 if for the end of file `0xA` byte).
+
+This method, exposed as [DBFWriter](DBFWriter)'s `getFileSize`, can be used to set the `Content-Length` HTTP header, especially with `Content-Encoding: gzip`, when the whole file can be never materialized locally.
