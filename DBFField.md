@@ -57,3 +57,17 @@ The difference is, `N` fields are always decoded as `ascii`: so this more of a b
 For `C` fields, normally, `iconv-lite` decoder is used, with the code page guessed from the 29th header byte. Or explicitly set with the `encoding` option.
 
 Finally, the user might provide his own custom `decoder` function: in this case, it can return not only strings, but whatever the developer wants: for example, Buffers (identity transition). For any value calculated, the `.trim ()` method will be called, if present.
+
+
+
+
+## Writing data: `set_value`
+Parameters:
+|Name|Type|Description|
+|-|-|-|
+|`buffer`|Buffer|The byte sequence representing a record to be appended to the .dbf file|
+|`value`|any|The javaScript value to be written in the current field|
+
+Return value: none.
+
+Here, the `buffer` segment between `_pos.from` and (not including) `_pos.to`, initialized with blank spaces (0x20), is filled with the supplied value.
