@@ -59,17 +59,17 @@ Asynchronous static method creating new `DBFWriter` from a given sample.
 Parameters:
 |Name|Type|Meaning|
 |-|-|-|
-|`template`|Readable|Stream representing sample DBF file body|
-|`options`|Object|bag of options (see below)
+|`template`| Readable | Stream representing sample DBF file body|
+|`options`| Object | bag of options (see below)
 
 Options:
 |Name|Type|Meaning|
 |-|-|-|
 |`encoding`|string|`iconv-lite` compatible name of the character encoding|
-|`count`|non negative integer|Number of records in the newly created file|
-|`date`|`Date` or `YYYY-MM-DD` String|Date to write in the .dbf header|
-|`lowerCaseFieldNames`|`false` or not set|If set to `false`, the case of field names will be left intact|
-|`encoder`|any => Buffer|Custom mapper for encoding `C` typed column values|
+|`count`| non negative integer | Number of records in the newly created file|
+|`date`|`Date` or `YYYY-MM-DD` String | Date to write in the .dbf header|
+|`lowerCaseFieldNames`|`false` or not set | If set to `false`, the case of field names will be left intact|
+|`encoder`|any => Buffer | Custom mapper for encoding `C` typed column values|
 
 The `encoding` and `encoder` options are mutually exclusive. Using custom `encoder` seems to be fairly exotic, but may have sense for performance reasons.
 
