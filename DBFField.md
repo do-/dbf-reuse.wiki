@@ -68,3 +68,10 @@ Parameters:
 Return value: none.
 
 Here, the `buffer` segment between `_pos.from` and (not including) `_pos.to`, initialized with blank spaces (0x20), is filled with the supplied value.
+
+### `null` values
+
+`null` and `undefined` values are silently skipped, so the range stays blank.
+
+### `D`ate values
+
