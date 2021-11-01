@@ -58,9 +58,6 @@ For `C` fields, normally, `iconv-lite` decoder is used, with the code page guess
 
 Finally, the user might provide his own custom `decoder` function: in this case, it can return not only strings, but whatever the developer wants: for example, Buffers (identity transition). For any value calculated, the `.trim ()` method will be called, if present.
 
-
-
-
 ## Writing data: `set_value`
 Parameters:
 |Name|Type|Description|
