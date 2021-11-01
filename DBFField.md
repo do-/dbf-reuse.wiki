@@ -13,8 +13,8 @@ DBFField is the class representing meta information about a single field of a .d
 |`_pos.from`|Number|Position of the 1st byte **of** the field in the record|For 1st field, `_pos.from == 1`, because of the 1 byte deletion marker|
 |`_pos.to`|Number|Position of the 1st byte **after** that field|`_pos.to = _pos.from + size`|
 |`_null_if_blank`|Number|Position of the byte to detect `null` value|first one for the `C` type (left aligned); last one otherwise|
-|`_decoder`|Buffer => string|A mapper for decoding `C` typed column values|
-|`_encoder`|string => Buffer|A mapper for encoding `C` typed column values|
+|`_decoder`|Buffer => string|A mapper for decoding bytes to text|
+|`_encoder`|string => Buffer|A mapper for encoding text to bytes|
 
 # Methods
 ## Reading data: `get_value`
@@ -32,7 +32,7 @@ For some details, see below.
 
 ### `null` values detection
 
-.dbf is a fixed witdh text format where null values are represented by sequences of only space characters (0x20). For the types supported in `dbf-reuse`:
+.dbf is a fixed width text format where null values are represented by sequences of only space characters (0x20). For the types supported in `dbf-reuse`:
 
 |Name|Property|Condition|
 |-|-|-|
