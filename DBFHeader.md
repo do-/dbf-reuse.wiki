@@ -40,6 +40,10 @@ To construct a standalone `DBFHeader` instance, a temporary `DBFReader` is creat
 
 These two accessor methods operate with the 4 byte integer at offset 4 in the `src` Buffer field. After `setCount`, the `src` is ready to be dumped in a new file, with the newly set number of records.
 
+`setCount` is used internally when [DBFWriter](DBFWriter).from is called with the `count` option set.
+
+`getCount` is used by `getFileSize` (see below).
+
 ## `getDate` / `setDate`
 
 This pair works in the same manner with the byte triplet starting at offset 1 in `src`.
