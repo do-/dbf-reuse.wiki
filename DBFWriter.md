@@ -20,7 +20,8 @@ await DBFWriter.copyHeader (is, os)
 ```
 Filling it up with data:
 ```js
-const fs = require ('fs')
+const fs          = require ('fs')
+const zlib        = require ('zlib')
 const {DBFWriter} = require ('dbf-reuse')
 
 let template = fs.createReadStream ('empty_template.dbf')
@@ -36,9 +37,18 @@ let writer = await DBFWriter.from (tmpl, {
 //  lowerCaseFieldNames : false        // 0ld $c00l
 })
 
+somehowReportNewFileMetadata ({
+  name: 'DATA.DBF',
+  size: writer.getFileSize (),         // calculates UNcompressed size
+  //... MIME type and so on
+})
+
 let destination = getWritableStreamToStoreIt () 
 
-source.pipe (writer).pipe (destination)
+source
+  .pipe (writer)
+  .pipe (zlib.createGzip ())           // think Content-Encoding: gzip
+  .pipe (destination)
 
 ```
 # Options
