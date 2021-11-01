@@ -1,6 +1,6 @@
 This is the wiki documentation about `dbf-reuse`: a node.js library providing streaming API for working with .dbf files.
 # About
-First of all, we do apologize for some exlicit [Limitations](Limitations).
+First of all, we do apologize for some explicit [Limitations](Limitations).
 
 Maybe you would check the  [Motivation](Motivation) behind this project.
 # For users
