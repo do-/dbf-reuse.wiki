@@ -45,3 +45,13 @@ In any case, the nullness is detected by comparing one byte at known position `p
 ### reading `D`ates
 
 Date values are stored in .dbf as `YYYYMMDD` and extracted by `dbf-reuse` as `YYYY-MM-DD`. `getValue` clones the template Buffer `ZERO_ISO_DATE` containing `0000-00-00`, copies there 3 fragments and returns it, converted to `ascii` String. So, for each `D` value, there is only one Buffer and one String allocation.
+
+### reading `C`haracter and `N`umeric data
+
+In .dbf, numbers are stored as text, so `C` and `N` fields are read in a similar manner:
+* the buffer slice is decoded to a string
+* that string is given out, `trim`med.
+
+The difference is, `N` fields are always decoded as `ascii`: so this more of a boxing, without real decoding.
+
+For `C` fields, normally, `iconv-lite` decoder is used, with the code page guessed from the 29th header byte.
