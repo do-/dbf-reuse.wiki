@@ -29,6 +29,7 @@ src.pipe (reader).pipe (dst)
 |`decoder`|Buffer => string|A mapper function for decoding `C` typed column values||
 |`deletedFieldName`|`string`|If set, deleted records will have such field with `true` value|By default, not set; deleted records are skipped
 |`lowerCaseFieldNames`|`false` or not set|If `false`, the case of field names will be left intact|By default, names are converted toLowerCase
+|`no_data`|`true` or not set|If `true`, only the header is parsed, then the stream is destroyed|For internal use
 
 The `encoding` and `decoder` options are mutually exclusive. Using custom `decoder` seems to be fairly exotic, but may have sense for performance reasons.
 
