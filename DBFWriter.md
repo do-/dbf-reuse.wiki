@@ -51,7 +51,6 @@ source
   .pipe (writer)
   .pipe (zlib.createGzip ())           // think Content-Encoding: gzip
   .pipe (destination)
-
 ```
 # Methods
 ## `DBFWriter.from (template, options)`
