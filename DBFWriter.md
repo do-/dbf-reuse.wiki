@@ -78,8 +78,9 @@ Return value: new instance of `DBFWriter`.
 ## `getFileSize ()`
 
 Return value: planned total `Number` of bytes in .dbf file calculated based on:
-* .dbf header size;
-* `count` of records.
+* header size;
+* record size;
+* number of records.
 
 Note: for a `DBFWriter` `w`, any operations on `w.header`, especially calling `w.header.setCount ()`, may alter the result of this method.
 
