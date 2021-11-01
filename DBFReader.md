@@ -12,7 +12,7 @@ let reader = new DBFReader ({
 //  encoding            : 'some-antique-dos-encoding'
 //  decoder             : b => b,       // why not reading C as raw Buffers?
 //  deletedFieldName    : '_deleted',   // if you need deleted records
-//  lowerCaseFieldNames : false         // 0ld $ch00l
+//  lowerCaseFieldNames : false         // 0LD $CH00L
 })
 
 let src = // ... .dbf file body as binary Readable Stream
