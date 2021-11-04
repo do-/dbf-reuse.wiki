@@ -84,7 +84,9 @@ Right alignning of numbers is done by adjusting the `copy`'s `targetStart` for t
 
 ### `C`haracter data
 
-For `C` typed fields, any value is converted `.toString ()`, then encoded to Buffer.
+For `C` typed fields, any value is converted `.toString ()`, then translated to Buffer. 
+
+(#Encodings support)
 
 ### `D`ate values
 
