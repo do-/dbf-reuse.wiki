@@ -73,12 +73,11 @@ Here, the `buffer` segment between `_pos.from` and (not including) `_pos.to`, in
 
 ### `null` vs not null values
 
-`null` and `undefined` constants are silently skipped, so the range stays blank.
+`null` and `undefined` constants are silently skipped, so the range just stays blank.
 
-All other values are:
-* checked for consistency;
-* converted to String (if not yet);
-* translated to Buffer;
+Each of other values is:
+* converted to String (if not yet) with some consistency checks;
+* then translated to Buffer;
 * which content is then [copied](https://nodejs.org/docs/latest/api/buffer.html#bufcopytarget-targetstart-sourcestart-sourceend) to the `buffer` provided.
 
 Right alignning of numbers is done by adjusting the `copy`'s `targetStart` for the right boundary to match: bytes to the left from `targetStart` keep their initial 0x20 value.
