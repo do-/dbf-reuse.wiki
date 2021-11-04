@@ -77,22 +77,20 @@ Here, the `buffer` segment between `_pos.from` and (not including) `_pos.to`, in
 
 All other values are:
 * checked for consistency;
-* converted to Buffer;
+* converted to String (if not yet);
+* translated to Buffer;
 * which content is then [copied](https://nodejs.org/docs/latest/api/buffer.html#bufcopytarget-targetstart-sourcestart-sourceend) to the `buffer` provided.
 
 Right alignning of numbers is done by adjusting the `copy`'s `targetStart` for the right boundary to match: bytes to the left from `targetStart` keep their initial 0x20 value.
+
+The encoding used in String to Buffer translation is determined as [described](#encodings-support) above. To avoid the use of `iconv-lite`, a custom `encoder` mapping function may be provided.
+
+### `C`haracter data
+
+For `C` typed fields, any value supplied is only converted `.toString ()`.
 
 ### `D`ate values
 
 For `D` typed fields, 3 types of values are allowed:
 * `YYYY-MM-DD`
 * `Date` objects (which are )
-
-
-### `C`haracter data
-
-For `C` typed fields, any value is converted `.toString ()`, then translated to Buffer. 
-
-The encoding used is determined as [described](#encodings-support) above. To avoid the use of `iconv-lite`, a custom `encoder` mapping function may be provided.
-
-
