@@ -82,11 +82,17 @@ All other values are:
 
 Right alignning of numbers is done by adjusting the `copy`'s `targetStart` for the right boundary to match: bytes to the left from `targetStart` keep their initial 0x20 value.
 
+### `D`ate values
+
+For `D` typed fields, 3 types of values are allowed:
+* `YYYY-MM-DD`
+* `Date` objects (which are )
+
+
 ### `C`haracter data
 
 For `C` typed fields, any value is converted `.toString ()`, then translated to Buffer. 
 
 The encoding used is determined as [described](#encodings-support) above. To avoid the use of `iconv-lite`, a custom `encoder` mapping function may be provided.
 
-### `D`ate values
 
