@@ -69,9 +69,16 @@ Return value: none.
 
 Here, the `buffer` segment between `_pos.from` and (not including) `_pos.to`, initialized with blank spaces (0x20), is filled with the supplied value.
 
-### `null` values
+### `null` vs not null values
 
-`null` and `undefined` values are silently skipped, so the range stays blank.
+`null` and `undefined` constants are silently skipped, so the range stays blank.
+
+All other values are:
+* checked for consistency;
+* converted to Buffer;
+* which content is then [copied](https://nodejs.org/docs/latest/api/buffer.html#bufcopytarget-targetstart-sourcestart-sourceend) to the `buffer` provided.
+
+Right alignning of numbers is done by adjusting the `copy`'s `targetStart` for the right boundary to match: bytes to the left from `targetStart` keep their initial 0x20 value.
 
 ### `D`ate values
 
