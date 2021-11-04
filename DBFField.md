@@ -84,11 +84,11 @@ Right alignning of numbers is done by adjusting the `copy`'s `targetStart` for t
 
 The encoding used in String to Buffer translation is determined as [described](#encodings-support) above. To avoid the use of `iconv-lite`, a custom `encoder` mapping function may be provided.
 
-### `C`haracter data
+### `C`haracter fields
 
 For `C` typed fields, any value supplied is only converted `.toString ()`.
 
-### `D`ate values
+### `D`ate fields
 
 For `D` typed fields, 3 types of values are allowed:
 * `YYYY-MM-DD` strings
@@ -96,3 +96,14 @@ For `D` typed fields, 3 types of values are allowed:
 * integer numbers - from which, `Date` objects are constructed.
 
 Any other value supplied cause an error with message `Invalid data for column ${this.name}: ${value}`.
+
+### `N`umber fields
+
+Two kinds of `N` typed fields are considered: integer and fractional. They are treated as follows:
+
+|Precision|Reading|Writing|
+|-|-|-|
+|== 0|`parseInt`|`toString`|
+|> 0|`parseFloat`|`toFixed`|
+
+In any case, a `NaN` cause an error with message `Invalid data for column ${this.name}: ${value}`.
