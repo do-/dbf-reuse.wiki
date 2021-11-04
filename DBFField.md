@@ -86,7 +86,7 @@ Right alignning of numbers is done by adjusting the `copy`'s `targetStart` for t
 
 For `C` typed fields, any value is converted `.toString ()`, then translated to Buffer. 
 
-(#Encodings support)
+[111](#Encodings support)
 
 ### `D`ate values
 
