@@ -86,7 +86,7 @@ Right alignning of numbers is done by adjusting the `copy`'s `targetStart` for t
 
 For `C` typed fields, any value is converted `.toString ()`, then translated to Buffer. 
 
-[111](#Encodings support)
+The encoding used is determined as [described](#encodings-support) above. To avoid the use of `iconv-lite`, a custom `encoder` mapping function may be provided.
 
 ### `D`ate values
 
