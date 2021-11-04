@@ -153,8 +153,6 @@ Shorter values are right padded with spaces (0x20).
 
 ## `N`umbers
 
-NB: Not yet implemented
-
 ### Integer
 
 For each .dbf field of type `N` with 0 decimal digits the corresponding javaScript value is converted to integer Number:
@@ -171,7 +169,7 @@ Otherwise, it's written left padded with spaces (0x20).
 
 For each .dbf field of type `N` with at least one decimal digit the corresponding javaScript value is subject to `parseFloat`.
 
-The resulting `NaN`s are treated as `null`s (see above). Numbers are converted to String with `toPrecision()`, then to Buffer in `ascii` encoding.
+The resulting `NaN`s are treated as `null`s (see above). Numbers are converted to String with `toFixed()`, then to Buffer in `ascii` encoding.
 
 If the Buffer obtained is too long, the stream is destroyed with an error "Data too long for column '...'".
 
