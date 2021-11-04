@@ -91,5 +91,8 @@ For `C` typed fields, any value supplied is only converted `.toString ()`.
 ### `D`ate values
 
 For `D` typed fields, 3 types of values are allowed:
-* `YYYY-MM-DD`
-* `Date` objects (which are )
+* `YYYY-MM-DD` strings
+* `Date` objects
+* integer numbers - from which, `Date` objects are constructed.
+
+Any other value supplied cause an error with message `Invalid data for column ${this.name}: ${value}`.
