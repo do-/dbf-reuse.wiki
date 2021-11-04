@@ -80,5 +80,9 @@ All other values are:
 
 Right alignning of numbers is done by adjusting the `copy`'s `targetStart` for the right boundary to match: bytes to the left from `targetStart` keep their initial 0x20 value.
 
+### `C`haracter data
+
+For `C` typed fields, any value is converted `.toString ()`, then encoded to Buffer.
+
 ### `D`ate values
 
